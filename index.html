@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+	<head>
+		<meta charset="utf-8">
+		<title>New year</title>
+		<link rel="stylesheet" href="style.css">
+	</head>
+	<body>
+        <div class="confetti-container"></div>
+		<div class="text-container">
+			<h1>2026<br><span>HAPPY NEW YEAR</span></h1>
+			<div class="animated-text">
+				<h2>Bonne année</h2>
+				<h2>Buon anno</h2>
+				<h2>새해 복 많이 받으세요</h2>
+				<h2>Καλή Χρονιά </h2>
+                <h2>नए साल की शुभकामनाएँ</h2>
+			</div>
+		</div>
+		<div class="animation-container">
+			<div class="burst">
+				<div class="line"></div>
+				<div class="line"></div>
+				<div class="line"></div>
+				<div class="line"></div>
+				<div class="line"></div>
+				<div class="line"></div>
+				<div class="line"></div>
+				<div class="line"></div>
+			</div>
+		</div>
+
+		<script type="text/javascript">
+		function createBurst(){
+			let animContainer = document.querySelector('.animation-container');
+			let burst = document.querySelector('.burst');
+
+			burst.style.top = Math.random() * 550 + 'px';
+			burst.style.left = Math.random() * 750 + 'px';
+
+			let burstClone = burst.cloneNode(true);
+			animContainer.appendChild(burstClone);
+
+			setTimeout(() => {
+				burstClone.remove();
+			}, 20000);
+		}
+		setInterval(createBurst, 2000);
+
+        function createConfetti() {
+            const confettiContainer = document.querySelector('.confetti-container');
+            const confetti = document.createElement('div');
+
+         confetti.classList.add('confetti');
+
+         confetti.style.left = Math.random() * window.innerWidth + 'px';
+
+         const colors = ['#ff0', '#f00', '#0ff', '#0f0', '#ff69b4', '#ffa500'];
+         confetti.style.backgroundColor =
+         colors[Math.floor(Math.random() * colors.length)];
+
+         const size = Math.random() * 8 + 6;
+         confetti.style.width = size + 'px';
+         confetti.style.height = size * 1.4 + 'px';
+
+         const duration = Math.random() * 3 + 3;
+        confetti.style.animationDuration = duration + 's';
+
+        confettiContainer.appendChild(confetti);
+
+          setTimeout(() => {
+        confetti.remove();
+         }, duration * 1000);
+    }
+        setInterval(createConfetti, 150);
+		</script>
+	</body>
+</html>
+      
